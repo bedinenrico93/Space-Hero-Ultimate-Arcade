@@ -4,550 +4,80 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#080d20">
-<title>Space Hero Ultimate Arcade</title>
+<title>SPACE HERO 250 — Arcade</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#172954,#050817 70%);color:#fff;font-family:Arial,sans-serif;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:10px}
-#game{width:min(100%,440px);background:#101b36;border:1px solid #385384;border-radius:18px;padding:12px;box-shadow:0 15px 55px #0009}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}h1{font-size:clamp(17px,4.2vw,22px);font-style:italic;letter-spacing:1px;margin:0}h1 span{color:#56eaff}header small{color:#a9c8ff;letter-spacing:1px;font-size:9px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px}.stat{background:#1b2c4c;border:1px solid #344d76;border-radius:8px;text-align:center;padding:5px;font-size:10px;color:#c5d8fa}.stat b{display:block;font-size:15px;margin-top:2px}.score{color:#ffe27a}.level{color:#56eaff}.lives{color:#ff8195}.credits{color:#68df7b}
-#screen{position:relative;width:100%;}canvas{display:block;width:100%;height:auto;aspect-ratio:360/480;background:#080e25;border:1px solid #536da5;border-radius:11px;touch-action:none}
-#overlay{position:absolute;inset:0;background:#050a1ef0;border-radius:11px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px}
-.panel h2{font-size:24px;font-style:italic;color:#56eaff;margin:5px 0}.panel .rocket{font-size:42px}.panel p{font-size:13px;line-height:1.4;color:#d0def8;margin:10px 0}.panel button{width:100%;margin-top:8px}
-button{border:1px solid #607bb0;background:#203966;color:white;border-radius:10px;padding:11px 4px;font-weight:900;font-size:14px;cursor:pointer;touch-action:none;user-select:none}
-button:active{background:#467db9;transform:scale(.98)}#startBtn{background:#126b9e;font-size:15px}
-.info{display:flex;justify-content:space-between;color:#bdd2f6;font-size:11px;padding:6px 2px}
-.controls{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:6px}
-.mov-group{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.controls button{min-height:52px}.fire{background:#96384e;border-color:#dc7182}
-.hint{text-align:center;color:#a8bddf;font-size:10px;margin:6px 0 2px}
-.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-.shop-item{background:#172848;border:1px solid #344d76;border-radius:8px;padding:8px;text-align:center}
-.shop-item b{font-size:13px;display:block;color:#ffe27a;margin-bottom:4px}
-.shop-item button{padding:6px;font-size:12px;margin-top:4px;background:#1a5c3a;border-color:#48aa73}
-@media(min-width:700px){body{padding:24px}#game{width:420px}}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#172954,#050817 70%);color:#fff;font-family:Arial,sans-serif;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:12px}
+#game{width:min(100%,480px);background:#101b36;border:1px solid #385384;border-radius:18px;padding:12px;box-shadow:0 15px 55px #0009}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}h1{font-size:clamp(22px,6vw,30px);font-style:italic;letter-spacing:2px;margin:0}h1 span{color:#56eaff}header small{color:#a9c8ff;letter-spacing:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:9px}.stat{background:#1b2c4c;border:1px solid #344d76;border-radius:9px;text-align:center;padding:7px;font-size:11px;color:#c5d8fa}.stat b{display:block;font-size:20px;margin-top:3px}.score{color:#ffe27a}.level{color:#56eaff}.lives{color:#ff8195}
+#screen{position:relative;width:100%;}canvas{display:block;width:100%;height:auto;aspect-ratio:360/510;background:#080e25;border:1px solid #536da5;border-radius:11px;touch-action:none}
+#overlay{position:absolute;inset:0;background:#050a1bed;border-radius:11px;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px}
+.panel h2{font-size:32px;font-style:italic;color:#56eaff;margin:5px 0}.panel .rocket{font-size:58px}.panel p{font-size:14px;line-height:1.5;color:#d0def8}.panel button{width:100%;margin-top:12px}
+button{border:1px solid #607bb0;background:#203966;color:white;border-radius:10px;padding:13px 5px;font-weight:900;font-size:15px;cursor:pointer;touch-action:none;user-select:none}
+button:active{background:#467db9;transform:scale(.98)}#start{background:#126b9e;font-size:16px}
+.info{display:flex;justify-content:space-between;color:#bdd2f6;font-size:12px;padding:8px 2px}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.controls button{min-height:55px}.fire{background:#96384e;border-color:#dc7182}
+.hint{text-align:center;color:#a8bddf;font-size:11px;margin:9px 0 2px}
+@media(min-width:700px){body{padding:24px}#game{width:430px}}
 </style>
 </head>
 <body>
 <main id="game">
-<header><div><h1>SPACE <span>HERO</span></h1><small>ULTIMATE ARCADE • 250 LVL</small></div><div style="font-size:26px">🚀</div></header>
+<header><div><h1>SPACE <span>HERO</span></h1><small>ULTIMATE ARCADE • 250 LEVELS</small></div><div style="font-size:30px">🚀</div></header>
 <section class="stats">
-<div class="stat"><span id="scoreLabel">PUNTI</span><b class="score" id="score">00000</b></div>
+<div class="stat"><span id="scoreLabel">PUNTEGGIO</span><b class="score" id="score">00000</b></div>
 <div class="stat"><span id="levelLabel">LIVELLO</span><b class="level" id="level">1 / 250</b></div>
 <div class="stat"><span id="livesLabel">VITE</span><b class="lives" id="lives">3</b></div>
-<div class="stat"><span id="credLabel">CREDITI</span><b class="credits" id="credits">0</b></div>
 </section>
 <div id="screen">
-<canvas id="canvas" width="360" height="480"></canvas>
-<div id="overlay">
-  <div class="panel" id="panelContent">
-    <div class="rocket">🚀</div>
-    <h2>SPACE HERO</h2>
-    <p>ULTIMATE ARCADE EDITION<br>SCEGLI LA LINGUA / CHOOSE LANGUAGE</p>
-    <div id="panelActions">
-      <button id="italian" style="margin-bottom:6px">🇮🇹 ITALIANO</button>
-      <button id="english">🇬🇧 ENGLISH</button>
-    </div>
-  </div>
+<canvas id="canvas" width="360" height="510"></canvas>
+<div id="overlay"><div class="panel" id="languagePanel"><div class="rocket">🚀</div><h2>SPACE HERO</h2><p>CHOOSE YOUR LANGUAGE<br>SCEGLI LA LINGUA</p><button id="italian">🇮🇹 ITALIANO</button><button id="english">🇬🇧 ENGLISH</button></div><div class="panel" id="introPanel" style="display:none"><div class="rocket">🚀</div><h2>SPACE HERO</h2><strong style="color:#ffe27a">250 LEVELS EDITION</strong><p id="message"></p><button id="start"></button></div></div>
 </div>
-</div>
-<div class="info"><span>🛡 <span id="shieldLabel">SCUDO:</span> <b id="shield">NO</b></span><b id="stage">MONDO 1: ORIONE</b></div>
+<div class="info"><span>🛡 <span id="shieldLabel">SCUDO:</span> <b id="shield">NO</b></span><b id="stage">ONDATA 1</b></div>
 <div class="controls">
-<div class="mov-group">
 <button id="left">◀<br><small id="leftLabel">SINISTRA</small></button>
+<button class="fire" id="fire">✦<br><small id="fireLabel">FUOCO</small></button>
 <button id="right">▶<br><small id="rightLabel">DESTRA</small></button>
 </div>
-<button class="fire" id="fire">✦<br><small id="fireLabel">FUOCO</small></button>
-</div>
-<p class="hint" id="hint">Usa i pulsanti in basso • PC: ← → e SPAZIO</p>
+<p class="hint" id="hint">Tieni premuto per muoverti e sparare • PC: ← → e SPAZIO</p>
 </main>
 <script>
-window.addEventListener('DOMContentLoaded', () => {
+(()=>{
 'use strict';
-const $=id=>document.getElementById(id),canvas=$('canvas'),ctx=canvas.getContext('2d'),W=360,H=480,MAX=250;
-let player,shots,enemyShots,enemies,rocks,powers,particles,stars,score,lives,level,credits,frame,playing,shield,shieldTime,rapid,rapidTime,fireCD,spawnCD,rockCD,boss,spawned=0,keys={l:false,r:false,f:false},last=0,lang='it',upgrades={laser:1,speed:1,maxLives:3};
-let levelBannerTimer=0, levelBannerText='';
-let soundCtx=null;
-
-function initAudio(){if(!soundCtx)soundCtx=new (window.AudioContext||window.webkitAudioContext)();}
-function playSound(type){
-  if(!soundCtx)return;
-  try{
-    let osc=soundCtx.createOscillator(),gain=soundCtx.createGain(),now=soundCtx.currentTime;
-    osc.connect(gain);gain.connect(soundCtx.destination);
-    if(type==='laser'){osc.type='sawtooth';osc.frequency.setValueAtTime(600,now);osc.frequency.exponentialRampToValueAtTime(100,now+0.1);gain.gain.setValueAtTime(0.15,now);gain.gain.linearRampToValueAtTime(0.01,now+0.1);osc.start(now);osc.stop(now+0.1);}
-    else if(type==='explosion'){osc.type='square';osc.frequency.setValueAtTime(120,now);osc.frequency.exponentialRampToValueAtTime(30,now+0.25);gain.gain.setValueAtTime(0.2,now);gain.gain.linearRampToValueAtTime(0.01,now+0.25);osc.start(now);osc.stop(now+0.25);}
-    else if(type==='power'){osc.type='sine';osc.frequency.setValueAtTime(300,now);osc.frequency.exponentialRampToValueAtTime(800,now+0.2);gain.gain.setValueAtTime(0.2,now);gain.gain.linearRampToValueAtTime(0.01,now+0.2);osc.start(now);osc.stop(now+0.2);}
-  }catch(_){}
-}
-
-const words={
-  it:{score:'PUNTI',level:'LIVELLO',lives:'VITE',cred:'CREDITI',shield:'SCUDO:',no:'NO',active:'ATTIVO',left:'SINISTRA',right:'DESTRA',fire:'FUOCO',hint:'Usa i pulsanti in basso • PC: ← → e SPAZIO',
-    worlds:[
-      {name:'MONDO 1: ORIONE',story:'Comando Centrale: "Pilota, l\'Impero Krell ha attaccato le colonie di Orione. Avanza e sgomina le loro avanguardie!"'},
-      {name:'MONDO 2: NEBULOSA CREMISI',story:'Comando Centrale: "Sei entrato nella Nebulosa Cremisi. Le navi nemiche qui sono più veloci e letali!"'},
-      {name:'MONDO 3: CIMITERO STELLARE',story:'Comando Centrale: "Area piena di relitti spaziali e droni d\'assalto pesanti. Mantieni alta la guardia."'},
-      {name:'MONDO 4: NUCLEO OSCURO',story:'Comando Centrale: "Ci avviciniamo al cuore dell\'Impero. La flotta nemica sbarrera\' ogni centimetro."'},
-      {name:'MONDO 5: FORTEZZA MADRE',story:'Comando Centrale: "Eccoci alla fortezza finale. Distruggi l\'Astronave Madre Suprema e salva la galassia!"'}
-    ],
-    start:'▶ INIZIA MISSIONE',restart:'↻ RIPROVA',again:'↻ GIOCA ANCORA',shopTitle:'HANGAR • POTENZIAMENTI',shopDesc:'Hai guadagnato Crediti. Migliora la tua nave prima di accedere al mondo successivo!',
-    upL:'Laser Lv.',upS:'Velocità',next:'▶ PROSSIMO MONDO',
-    failed:'MISSIONE FALLITA • LIVELLO ',win:'🏆 VITTORIA EPICA! SPACE HERO ULTIMATE ARCADE COMPLETATO! PUNTI: '
-  },
-  en:{score:'SCORE',level:'LEVEL',lives:'LIVES',cred:'CREDITS',shield:'SHIELD:',no:'NO',active:'ACTIVE',left:'LEFT',right:'RIGHT',fire:'FIRE',hint:'Use buttons below • PC: ← → and SPACE',
-    worlds:[
-      {name:'WORLD 1: ORION',story:'HQ: "Pilot, the Krell Empire attacked Orion colonies. Advance and clear their vanguard forces!"'},
-      {name:'WORLD 2: CRIMSON NEBULA',story:'HQ: "You entered the Crimson Nebula. Enemy vessels here are faster and deadlier!"'},
-      {name:'WORLD 3: STAR GRAVEYARD',story:'HQ: "Area full of cosmic debris and heavy assault drones. Keep your shields up."'},
-      {name:'WORLD 4: DARK CORE',story:'HQ: "Approaching the core of the Empire. Enemy fleet will contest every inch."'},
-      {name:'WORLD 5: MOTHER FORTRESS',story:'HQ: "The final fortress. Destroy the Supreme Mother Ship and save the galaxy!"'}
-    ],
-    start:'▶ START MISSION',restart:'↻ RETRY',again:'↻ PLAY AGAIN',shopTitle:'HANGAR • UPGRADES',shopDesc:'Spend your credits to upgrade your ship before entering the next world!',
-    upL:'Laser Lv.',upS:'Speed',next:'▶ NEXT WORLD',
-    failed:'MISSION FAILED • LEVEL ',win:'🏆 EPIC VICTORY! SPACE HERO ULTIMATE ARCADE COMPLETED! SCORE: '
-  }
-};
-
-function setLanguage(l){
-  lang=l; const w=words[l];
-  $('scoreLabel').textContent=w.score; $('levelLabel').textContent=w.level; $('livesLabel').textContent=w.lives; $('credLabel').textContent=w.cred;
-  $('shieldLabel').textContent=w.shield; $('leftLabel').textContent=w.left; $('rightLabel').textContent=w.right; $('fireLabel').textContent=w.fire; $('hint').textContent=w.hint;
-  showStoryModal(0);
-}
-
-function showStoryModal(worldIdx){
-  const w=words[lang], sec=w.worlds[worldIdx];
-  $('panelContent').querySelector('h2').textContent = sec.name;
-  $('panelContent').querySelector('p').innerHTML = sec.story;
-  let btn=$('panelActions');
-  btn.innerHTML=`<button id="startBtn">${w.start}</button>`;
-  $('startBtn').onclick=()=>{ initGame(); };
-}
-
-function showShop(){
-  const w=words[lang];
-  $('panelContent').querySelector('h2').textContent = w.shopTitle;
-  $('panelContent').querySelector('p').textContent = w.shopDesc;
-  let costL=upgrades.laser*180, costS=upgrades.speed*120;
-  $('panelActions').innerHTML=`
-    <div class="shop-grid">
-      <div class="shop-item"><b>${w.upL} ${upgrades.laser}</b><small>+Danni/Raggio</small><br><button onclick="buyUpgrade('laser',${costL})">${costL} Cr</button></div>
-      <div class="shop-item"><b>${w.upS} ${upgrades.speed}</b><small>+Velocità nave</small><br><button onclick="buyUpgrade('speed',${costS})">${costS} Cr</button></div>
-    </div>
-    <button id="nextWorldBtn" style="margin-top:6px;background:#126b9e">${w.next}</button>
-  `;
-  $('nextWorldBtn').onclick=()=>{
-    if(level>MAX){ winGame(); return; }
-    let wIdx=Math.floor((level-1)/50);
-    showStoryModal(wIdx);
-  };
-}
-
-window.buyUpgrade=(type,cost)=>{
-  initAudio(); playSound('power');
-  if(credits>=cost){
-    credits-=cost;
-    if(type==='laser') upgrades.laser++;
-    if(type==='speed') upgrades.speed++;
-    hud(); showShop();
-  }
-};
-
+const $=id=>document.getElementById(id),canvas=$('canvas'),ctx=canvas.getContext('2d'),W=360,H=510,MAX=250;
+let player,shots,enemies,rocks,powers,particles,stars,score,lives,level,frame,playing,shield,shieldTime,rapid,rapidTime,fireCD,spawnCD,rockCD,boss,spawned=0,keys={l:false,r:false,f:false},last=0,lang='it';
+const words={it:{score:'PUNTEGGIO',level:'LIVELLO',lives:'VITE',shield:'SCUDO:',no:'NO',active:'ATTIVO',wave:'ONDATA',boss:'BOSS',finalBoss:'BOSS FINALE',left:'SINISTRA',right:'DESTRA',fire:'FUOCO',hint:'Tieni premuto per muoverti e sparare • PC: ← → e SPAZIO',intro:'250 livelli. 50 boss. Una sola missione!<br>Salva la galassia e sconfiggi il boss finale.',start:'▶ INIZIA LA MISSIONE',failed:'MISSIONE FALLITA • LIVELLO ',points:' • PUNTI ',win:'🏆 HAI SALVATO LA GALASSIA! 250 LIVELLI COMPLETATI • PUNTI ',restart:'↻ RICOMINCIA',again:'↻ GIOCA DI NUOVO'},en:{score:'SCORE',level:'LEVEL',lives:'LIVES',shield:'SHIELD:',no:'NO',active:'ACTIVE',wave:'WAVE',boss:'BOSS',finalBoss:'FINAL BOSS',left:'LEFT',right:'RIGHT',fire:'FIRE',hint:'Hold to move and shoot • PC: ← → and SPACE',intro:'250 levels. 50 bosses. One mission!<br>Save the galaxy and defeat the final boss.',start:'▶ START MISSION',failed:'MISSION FAILED • LEVEL ',points:' • SCORE ',win:'🏆 YOU SAVED THE GALAXY! 250 LEVELS COMPLETED • SCORE ',restart:'↻ RESTART',again:'↻ PLAY AGAIN'}};
+function setLanguage(l){lang=l;const w=words[lang];$('scoreLabel').textContent=w.score;$('levelLabel').textContent=w.level;$('livesLabel').textContent=w.lives;$('shieldLabel').textContent=w.shield;$('leftLabel').textContent=w.left;$('rightLabel').textContent=w.right;$('fireLabel').textContent=w.fire;$('hint').textContent=w.hint;$('message').innerHTML=w.intro;$('start').textContent=w.start;$('languagePanel').style.display='none';$('introPanel').style.display='block';hud();}
 const rand=(a,b)=>a+Math.random()*(b-a);
-function hud(){
-  const w=words[lang];
-  $('score').textContent=String(score).padStart(5,'0');
-  $('level').textContent=level+' / '+MAX;
-  $('lives').textContent=lives;
-  $('credits').textContent=credits;
-  $('shield').textContent=shield?w.active:w.no;
-  let wIdx=Math.floor((level-1)/50);
-  $('stage').textContent=w.worlds[wIdx].name.split(':')[0];
-}
-
-function initGame(){
-  player={x:180,y:410,inv:0};
-  shots=[]; enemyShots=[]; enemies=[]; rocks=[]; powers=[]; particles=[];
-  stars=Array.from({length:85},()=>({x:rand(0,W),y:rand(0,H),z:rand(.5,2.2)}));
-  score=0; lives=upgrades.maxLives; level=1; credits=0; frame=0;
-  shield=false; shieldTime=0; rapid=false; rapidTime=0; fireCD=0; spawnCD=0; rockCD=0; boss=null; spawned=0;
-  triggerLevelBanner();
-  playing=true; $('overlay').style.display='none'; last=performance.now();
-  hud(); requestAnimationFrame(update);
-}
-
-function triggerLevelBanner(){
-  levelBannerTimer=90; // ~1.5 secondi
-  levelBannerText=(lang==='it'?'LIVELLO ':'LEVEL ')+level;
-}
-
-function burst(px,py,col,n=14){for(let i=0;i<n;i++){let a=rand(0,Math.PI*2),s=rand(0,4.5));particles.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:25,col});}}
-
-function makeEnemy(){
-  let worldIdx=Math.floor((level-1)/10); // Cambio mondo ogni 10 livelli
-  let tank=Math.random()<Math.min(0.45, 0.12+level*0.001);
-  let speedMultiplier=1.0 + (level*0.015) + (worldIdx*0.15);
-  enemies.push({
-    x:rand(30,330), y:-25,
-    hp:tank?3+Math.floor(level/12):1+Math.floor(level/80),
-    tank, world:worldIdx,
-    shootCD:rand(40,90),
-    phase:rand(0,6),
-    speed:(0.85+Math.random()*0.4)*speedMultiplier
-  });
-}
-
-function makeBoss(){
-  let worldIdx=Math.floor((level-1)/10);
-  let final=level===250;
-  let hp=final?1200:(50+level*8);
-  boss={x:180,y:75,hp,max:hp,dir:1,fire:0,world:worldIdx,final};
-}
-
-function makeRock(){
-  rocks.push({x:rand(15,345),y:-20,r:rand(8,16),vy:2.0+rand(0,1.5)+level*0.008,rot:rand(0,6),explosive:Math.random()<0.18});
-}
-
+function hud(){const w=words[lang];$('score').textContent=String(score).padStart(5,'0');$('level').textContent=level+' / '+MAX;$('lives').textContent=lives;$('shield').textContent=shield?w.active:w.no;$('stage').textContent=level%5===0?'⚠ '+w.boss+' '+(level/5)+' / 50':w.wave+' '+level;}
+function init(){player={x:180,y:450,inv:0};shots=[];enemies=[];rocks=[];powers=[];particles=[];stars=Array.from({length:95},()=>({x:rand(0,W),y:rand(0,H),z:rand(.5,2.5)}));score=0;lives=3;level=1;frame=0;shield=false;shieldTime=0;rapid=false;rapidTime=0;fireCD=0;spawnCD=0;rockCD=0;boss=null;spawned=0;hud();}
+function burst(px,py,col,n=16){for(let i=0;i<n;i++){let a=rand(0,Math.PI*2),s=rand(0,4);particles.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:27,col});}}
+function makeEnemy(){let tank=Math.random()<Math.min(.5,.12+level*.0015);enemies.push({x:rand(22,338),y:-25,hp:tank?3+Math.floor(level/12):1+Math.floor(level/65),tank,phase:rand(0,6),speed:1+level*.012});}
+function makeBoss(){let final=level===250,hp=final?900:35+level*5;boss={x:180,y:75,hp,max:hp,dir:1,fire:0,final};}
+function makeRock(){rocks.push({x:rand(12,348),y:-20,r:rand(9,18),vy:2+rand(0,1.5)+level*.009,rot:rand(0,6)});}
 function near(a,b,r){return Math.hypot(a.x-b.x,a.y-b.y)<r;}
-
-function damage(){
-  if(player.inv>0)return;
-  playSound('explosion');
-  if(shield){shield=false; shieldTime=0; burst(player.x,player.y,'#48eeff',22);}
-  else{lives--; player.inv=85; burst(player.x,player.y,'#ff496c',22); if(lives<=0) gameOver();}
-  hud();
-}
-
-function gameOver(){
-  playing=false; const w=words[lang];
-  $('panelContent').querySelector('h2').textContent = 'GAME OVER';
-  $('panelContent').querySelector('p').textContent = w.failed+level+' • Punti: '+score;
-  $('panelActions').innerHTML=`<button id="restartBtn">${w.restart}</button>`;
-  $('overlay').style.display='flex';
-  $('restartBtn').onclick=()=>{ showStoryModal(0); };
-}
-
-function winGame(){
-  playing=false; const w=words[lang];
-  $('panelContent').querySelector('h2').textContent = 'VICTORY!';
-  $('panelContent').querySelector('p').textContent = w.win+score;
-  $('panelActions').innerHTML=`<button id="againBtn">${w.again}</button>`;
-  $('overlay').style.display='flex';
-  $('againBtn').onclick=()=>{ showStoryModal(0); };
-}
-
-function nextLevel(){
-  level++;
-  if(level>MAX){ winGame(); return; }
-  if((level-1)%50===0){ showShop(); return; }
-  enemies=[]; shots=[]; enemyShots=[]; spawnCD=0; spawned=0;
-  triggerLevelBanner();
-  hud();
-  if(level%10===0) makeBoss();
-}
-
-function ship(){
-  ctx.save(); ctx.translate(player.x,player.y);
-  if(player.inv>0 && Math.floor(frame/4)%2===0) ctx.globalAlpha=0.3;
-  ctx.shadowColor='#36dfff'; ctx.shadowBlur=12;
-  ctx.fillStyle='#ff9a37'; ctx.beginPath(); ctx.moveTo(-6,10); ctx.lineTo(-2,26+Math.random()*4); ctx.lineTo(2,10); ctx.fill();
-  ctx.fillStyle='#2789cb'; ctx.beginPath(); ctx.moveTo(0,-20); ctx.lineTo(16,14); ctx.lineTo(6,10); ctx.lineTo(0,14); ctx.lineTo(-6,10); ctx.lineTo(-16,14); ctx.closePath(); ctx.fill();
-  ctx.fillStyle='#d7f6ff'; ctx.beginPath(); ctx.moveTo(0,-18); ctx.lineTo(6,8); ctx.lineTo(0,5); ctx.lineTo(-6,8); ctx.closePath(); ctx.fill();
-  if(shield){ ctx.strokeStyle='#4cf5ff'; ctx.lineWidth=2; ctx.shadowBlur=15; ctx.beginPath(); ctx.arc(0,0,25,0,7); ctx.stroke(); }
-  ctx.restore();
-}
-
-// DISEGNO SPECIFICO NAVICELLA NEMICA PER OGNI MONDO
-function drawEnemyShip(e){
-  ctx.save(); ctx.translate(e.x, e.y);
-  let w = e.world % 5;
-  
-  if(w===0){
-    // Mondo 1: Caccia Intercettatore Orione (Alettato blu/azzurro)
-    ctx.shadowColor='#3ccfff'; ctx.shadowBlur=10;
-    ctx.fillStyle=e.tank?'#20658a':'#1c4372';
-    ctx.beginPath(); ctx.moveTo(0,14); ctx.lineTo(-14,-8); ctx.lineTo(-4,-12); ctx.lineTo(0,-16); ctx.lineTo(4,-12); ctx.lineTo(14,-8); ctx.closePath(); ctx.fill();
-    ctx.fillStyle='#7eefff'; ctx.fillRect(-2,-4,4,8);
-  } else if(w===1){
-    // Mondo 2: Intercettatore Nebulosa (Aguzzo rosso/arancio)
-    ctx.shadowColor='#ff4040'; ctx.shadowBlur=10;
-    ctx.fillStyle=e.tank?'#8a2020':'#721c1c';
-    ctx.beginPath(); ctx.moveTo(0,16); ctx.lineTo(-12,-6); ctx.lineTo(-16,-10); ctx.lineTo(0,-14); ctx.lineTo(16,-10); ctx.lineTo(12,-6); ctx.closePath(); ctx.fill();
-    ctx.fillStyle='#ffaa55'; ctx.fillRect(-2,-2,4,6);
-  } else if(w===2){
-    // Mondo 3: Drone Cimitero Stellare (Esagonale corazzato verde/giallo)
-    ctx.shadowColor='#bada55'; ctx.shadowBlur=10;
-    ctx.fillStyle=e.tank?'#5a7a20':'#3c5213';
-    ctx.beginPath(); ctx.moveTo(-10,10); ctx.lineTo(-14,-2); ctx.lineTo(-6,-12); ctx.lineTo(6,-12); ctx.lineTo(14,-2); ctx.lineTo(10,10); ctx.closePath(); ctx.fill();
-    ctx.fillStyle='#ffff66'; ctx.fillRect(-3,-3,6,6);
-  } else if(w===3){
-    // Mondo 4: Caccia Nucleo Oscuro (Striato viola/fucsia con ali a V)
-    ctx.shadowColor='#ea55ff'; ctx.shadowBlur=10;
-    ctx.fillStyle=e.tank?'#6a1b8a':'#4a1263';
-    ctx.beginPath(); ctx.moveTo(0,12); ctx.lineTo(-16,-14); ctx.lineTo(-6,-8); ctx.lineTo(0,-12); ctx.lineTo(6,-8); ctx.lineTo(16,-14); ctx.closePath(); ctx.fill();
-    ctx.fillStyle='#ff9eff'; ctx.fillRect(-2,-4,4,8);
-  } else {
-    // Mondo 5: Incrociatore Imperiale (Dorato/Rosso minaccioso)
-    ctx.shadowColor='#ffcc00'; ctx.shadowBlur=12;
-    ctx.fillStyle=e.tank?'#b8860b':'#8b6508';
-    ctx.beginPath(); ctx.moveTo(0,15); ctx.lineTo(-15,-5); ctx.lineTo(-10,-15); ctx.lineTo(0,-10); ctx.lineTo(10,-15); ctx.lineTo(15,-5); ctx.closePath(); ctx.fill();
-    ctx.fillStyle='#ff3333'; ctx.fillRect(-3,-4,6,6);
-  }
-  ctx.restore();
-}
-
-// DISEGNO ASTRONAVE MADRE (BOSS) UNICA PER OGNI MONDO
-function drawBoss(b){
-  ctx.save(); ctx.translate(b.x, b.y);
-  let w = b.world % 5;
-  ctx.shadowBlur=16;
-
-  if(w===0){
-    // Boss Mondo 1: Dreadnought Orione (Blu/Argento con cupola centrale)
-    ctx.shadowColor='#36dfff';
-    ctx.fillStyle='#1d3a5f'; ctx.beginPath(); ctx.ellipse(0,0,45,20,0,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle='#2b568c'; ctx.fillRect(-35,-10,70,8);
-    ctx.fillStyle='#56eaff'; ctx.beginPath(); ctx.arc(0,-5,10,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle='#ff4444'; ctx.fillRect(-25,12,6,6); ctx.fillRect(19,12,6,6);
-  } else if(w===1){
-    // Boss Mondo 2: Portastelle Cremisi (Rossa aggressiva a delta)
-    ctx.shadowColor='#ff3333';
-    ctx.fillStyle='#611717'; ctx.beginPath(); ctx.moveTo(0,25); ctx.lineTo(-50,-15); ctx.lineTo(-20,-10); ctx.lineTo(0,-20); ctx.lineTo(20,-10); ctx.lineTo(50,-15); ctx.closePath(); ctx.fill();
-    ctx.fillStyle='#ff6600'; ctx.beginPath(); ctx.arc(0,-5,12,0,Math.PI*2); ctx.fill();
-  } else if(w===2){
-    // Boss Mondo 3: Fortezza Relitti (Verde/Grigia armata)
-    ctx.shadowColor='#88cc44';
-    ctx.fillStyle='#334422'; ctx.fillRect(-45,-15,90,30);
-    ctx.fillStyle='#557733'; ctx.beginPath(); ctx.moveTo(-45,-15); ctx.lineTo(0,-28); ctx.lineTo(45,-15); ctx.closePath(); ctx.fill();
-    ctx.fillStyle='#ffff00'; ctx.fillRect(-15,-6,30,12);
-  } else if(w===3){
-    // Boss Mondo 4: Anello Oscuro (Viola futuristico circolare)
-    ctx.shadowColor='#cc44ff';
-    ctx.fillStyle='#441155'; ctx.beginPath(); ctx.arc(0,0,38,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle='#110022'; ctx.beginPath(); ctx.arc(0,0,22,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle='#ff55ff'; ctx.beginPath(); ctx.arc(0,0,8,0,Math.PI*2); ctx.fill();
-  } else {
-    // Boss Mondo 5: ASTRONAVE MADRE SUPREMA (Gigantesca e dorata)
-    ctx.shadowColor=b.final?'#ff2222':'#ffaa00';
-    ctx.fillStyle=b.final?'#6b1414':'#7a5200';
-    ctx.beginPath(); ctx.moveTo(0,28); ctx.lineTo(-55,-5); ctx.lineTo(-35,-22); ctx.lineTo(0,-28); ctx.lineTo(35,-22); ctx.lineTo(55,-5); ctx.closePath(); ctx.fill();
-    ctx.fillStyle='#ffd700'; ctx.fillRect(-40,-8,80,6);
-    ctx.fillStyle='#ff0000'; ctx.beginPath(); ctx.arc(0,-5,14,0,Math.PI*2); ctx.fill();
-  }
-
-  // Barra vita Boss
-  ctx.fillStyle='#35152d'; ctx.fillRect(-35,-38,70,6);
-  ctx.fillStyle=b.final?'#ff3434':'#ffdb63'; ctx.fillRect(-35,-38,70*Math.max(0,b.hp/b.max),6);
-  ctx.fillStyle='#fff'; ctx.font='bold 8px Arial'; ctx.textAlign='center';
-  ctx.fillText(b.final?'ASTRONAVE MADRE SUPREMA':'ASTRONAVE MADRE',0,-44);
-
-  ctx.restore();
-}
-
-function draw(){
-  let bg=ctx.createLinearGradient(0,0,0,H);
-  let wIdx=Math.floor((level-1)/10)%5;
-  if(wIdx===1){bg.addColorStop(0,'#381126');bg.addColorStop(1,'#0d040a');}
-});
-
-  shots.forEach(b=>{
-    ctx.shadowColor='#43f7ff'; ctx.shadowBlur=10; ctx.fillStyle=b.power?'#ffdf56':'#8cffff';
-    ctx.fillRect(b.x-(b.power?3:2),b.y-7,b.power?6:4,12); ctx.shadowBlur=0;
-  });
-
-  enemyShots.forEach(b=>{
-    ctx.shadowColor='#ff4444'; ctx.shadowBlur=8; ctx.fillStyle='#ff7777';
-    ctx.fillRect(b.x-2,b.y-5,4,10); ctx.shadowBlur=0;
-  });
-
-  enemies.forEach(drawEnemyShip);
-  if(boss) drawBoss(boss);
-
-  rocks.forEach(m=>{
-    ctx.save(); ctx.translate(m.x,m.y); ctx.rotate(m.rot);
-    ctx.fillStyle=m.explosive?'#b84747':'#8b7d8b'; ctx.strokeStyle=m.explosive?'#ff8888':'#c8b8b7'; ctx.lineWidth=1.5;
-    ctx.beginPath(); ctx.moveTo(-m.r,-3); ctx.lineTo(-m.r*0.4,-m.r); ctx.lineTo(m.r*0.7,-m.r*0.6); ctx.lineTo(m.r,m.r*0.4); ctx.lineTo(0,m.r); ctx.lineTo(-m.r*0.7,m.r*0.4); ctx.closePath();
-    ctx.fill(); ctx.stroke(); ctx.restore();
-  });
-
-  powers.forEach(p=>{
-    ctx.shadowColor=p.type==='S'?'#35eaff':'#6dff88'; ctx.shadowBlur=10; ctx.fillStyle=p.type==='S'?'#35c8e9':'#68df7b';
-    ctx.beginPath(); ctx.arc(p.x,p.y,10,0,7); ctx.fill(); ctx.shadowBlur=0;
-    ctx.fillStyle='#10213b'; ctx.font='bold 12px Arial'; ctx.textAlign='center'; ctx.fillText(p.type,p.x,p.y+4);
-  });
-
-  particles.forEach(p=>{
-    ctx.globalAlpha=Math.max(0,p.life/25); ctx.fillStyle=p.col; ctx.fillRect(p.x,p.y,2.5,2.5); ctx.globalAlpha=1;
-  });
-
-  ship();
-
-  // Banner Animato inizio livello
-  if(levelBannerTimer>0){
-    levelBannerTimer--;
-    ctx.save();
-    ctx.font='italic bold 28px Arial';
-    ctx.textAlign='center';
-    ctx.shadowColor='#56eaff';
-    ctx.shadowBlur=18;
-    ctx.fillStyle='#ffffff';
-    ctx.fillText(levelBannerText, W/2, H/2 - 20);
-    ctx.restore();
-  }
-}
-
-function update(t){
-  if(!playing){ draw(); return; }
-  let dt=Math.min((t-last)/16.67,2); last=t; frame++;
-  let spd=4.2+(upgrades.speed-1)*0.4;
-  if(keys.l) player.x-=spd*dt;
-  if(keys.r) player.x+=spd*dt;
-  player.x=Math.max(18,Math.min(342,player.x));
-
-  if(keys.f && fireCD<=0){
-    playSound('laser');
-    let pwr=upgrades.laser>=3;
-    shots.push({x:player.x-6,y:player.y-12,power:pwr},{x:player.x+6,y:player.y-12,power:pwr});
-    if(upgrades.laser>=2 || rapid) shots.push({x:player.x,y:player.y-20,power:pwr});
-    fireCD=rapid?5:Math.max(5, 11-upgrades.laser);
-  }
-  fireCD-=dt; if(player.inv>0) player.inv-=dt;
-  if(shield && (shieldTime-=dt)<=0) shield=false;
-  if(rapid && (rapidTime-=dt)<=0) rapid=false;
-
-  // Gestione livelli leggermente più lunghi (quota nemici aumentata)
-  if(level%10!==0){
-    spawnCD+=dt; let quota=7+Math.floor(level*0.85);
-    if(spawned<quota && enemies.length<Math.min(5+Math.floor(level/12),quota) && spawnCD>Math.max(15,45-level*0.1)){
-      makeEnemy(); spawned++; spawnCD=0;
-    }
-  }
-
-  rockCD+=dt; if(rockCD>Math.max(22,85-level*0.2)){ makeRock(); rockCD=0; }
-
-  shots.forEach(b=>b.y-=10*dt); shots=shots.filter(b=>b.y>-20);
-  enemyShots.forEach(b=>b.y+=5.5*dt); enemyShots=enemyShots.filter(b=>b.y<520);
-
-  // Nemici più reattivi e reattivi al fuoco
-  enemies.forEach(e=>{
-    e.y+=e.speed*dt;
-    e.x+=Math.sin(frame*0.06+e.phase)*(1.2+level*0.005)*dt;
-    e.shootCD-=dt;
-    if(e.shootCD<=0 && e.y>0 && e.y<350){
-      enemyShots.push({x:e.x, y:e.y+12});
-      e.shootCD=rand(50,110)-Math.min(30, level*0.2);
-    }
-  });
-
-  rocks.forEach(m=>{ m.y+=m.vy*dt; m.rot+=0.025*dt; });
-
-  // Collisioni proiettili giocatore -> nemici
-  for(let i=enemies.length-1; i>=0; i--){
-    let e=enemies[i], j=shots.findIndex(b=>near(e,b,18));
-    if(j>=0){
-      let dmg=shots[j].power?2:1;
-      shots.splice(j,1); e.hp-=dmg;
-      if(e.hp<=0){
-        playSound('explosion');
-        burst(e.x,e.y,'#c27aff',15);
-        score+=e.tank?35:12; credits+=e.tank?6:2;
-        if(Math.random()<0.14) powers.push({x:e.x,y:e.y,type:Math.random()<0.5?'S':'R'});
-        enemies.splice(i,1);
-      }
-    }
-  }
-
-  // Gestione Boss (Astronave Madre)
-  if(boss){
-    boss.x+=boss.dir*(boss.final?2.6:1.6+level*0.005)*dt;
-    if(boss.x>310 || boss.x<50) boss.dir*=-1;
-    boss.fire+=dt;
-    if(boss.fire>(boss.final?28:Math.max(30,65-level*0.1))){
-      enemyShots.push({x:boss.x-20, y:boss.y+15},{x:boss.x+20, y:boss.y+15});
-      rocks.push({x:boss.x,y:boss.y+15,r:boss.final?14:11,vy:boss.final?4.5:3.2,rot:0,explosive:true});
-      boss.fire=0;
-    }
-    for(let i=shots.length-1; i>=0; i--){
-      if(near(boss,shots[i],boss.final?42:36)){
-        let dmg=shots[i].power?2:1;
-        shots.splice(i,1); boss.hp-=dmg;
-        if(boss.hp<=0){
-          playSound('explosion');
-          let final=boss.final;
-          burst(boss.x,boss.y,final?'#ff4242':'#ff60c9',final?90:40);
-          score+=final?10000:500+level*6; credits+=final?180:35; boss=null;
-          if(final){ winGame(); return; }
-          nextLevel(); break;
-        }
-      }
-    }
-  }
-
-  // Collisioni con il giocatore
-  rocks.forEach(m=>{
-    if(near(player,m,m.r+12)){
-      if(m.explosive){ damage(); burst(m.x,m.y,'#ff6848',16); }
-      else damage();
-      m.y=600;
-    }
-  });
-  enemies.forEach(e=>{ if(near(player,e,21)){ damage(); e.y=600; } });
-  enemyShots.forEach((b,i)=>{ if(near(player,b,14)){ damage(); enemyShots.splice(i,1); } });
-  if(boss && near(player,boss,38)) damage();
-
-  powers.forEach((p,i)=>{
-    p.y+=1.6*dt;
-    if(near(player,p,22)){
-      playSound('power');
-      if(p.type==='S'){ shield=true; shieldTime=450; } else { rapid=true; rapidTime=450; }
-      burst(p.x,p.y,'#6dff9c',15); powers.splice(i,1);
-    }
-  });
-
-  rocks=rocks.filter(m=>m.y<520); enemies=enemies.filter(e=>e.y<520); powers=powers.filter(p=>p.y<520);
-  particles.forEach(p=>{ p.x+=p.vx*dt; p.y+=p.vy*dt; p.life-=dt; });
-  particles=particles.filter(p=>p.life>0);
-
-  if(level%10!==0 && spawned>=(7+Math.floor(level*0.85)) && enemies.length===0) nextLevel();
-  hud(); draw();
-  if(playing) requestAnimationFrame(update);
-}
-
-function bind(id,k){
-  let b=$(id), off=()=>{keys[k]=false; b.style.filter='';};
-  b.addEventListener('pointerdown',e=>{
-    e.preventDefault(); initAudio(); keys[k]=true; b.style.filter='brightness(1.5)';
-    try{b.setPointerCapture(e.pointerId)}catch(_){}
-  });
-  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,off));
-}
-
-bind('left','l'); bind('right','r'); bind('fire','f');
-$('italian').addEventListener('click',()=>{initAudio(); setLanguage('it');});
-$('english').addEventListener('click',()=>{initAudio(); setLanguage('en');});
-
-window.addEventListener('keydown',e=>{
-  initAudio();
-  if(e.key==='ArrowLeft'||e.key==='a') keys.l=true;
-  if(e.key==='ArrowRight'||e.key==='d') keys.r=true;
-  if(e.key===' '){ keys.f=true; e.preventDefault(); }
-});
-window.addEventListener('keyup',e=>{
-  if(e.key==='ArrowLeft'||e.key==='a') keys.l=false;
-  if(e.key==='ArrowRight'||e.key==='d') keys.r=false;
-  if(e.key===' ') keys.f=false;
-});
-
-hud(); draw();
-});
+function damage(){if(player.inv>0)return;if(shield){shield=false;shieldTime=0;burst(player.x,player.y,'#48eeff',24);}else{lives--;player.inv=90;burst(player.x,player.y,'#ff496c',22);if(lives<=0)gameOver();}hud();}
+function gameOver(){playing=false;const w=words[lang];$('message').textContent=w.failed+level+w.points+score;$('start').textContent=w.restart;$('overlay').style.display='flex';}
+function win(){playing=false;const w=words[lang];$('message').textContent=w.win+score;$('start').textContent=w.again;$('overlay').style.display='flex';}
+function nextLevel(){level++;if(level>MAX){win();return;}enemies=[];shots=[];spawnCD=0;spawned=0;hud();if(level%5===0)makeBoss();}
+function ship(){ctx.save();ctx.translate(player.x,player.y);if(player.inv>0&&Math.floor(frame/4)%2===0)ctx.globalAlpha=.3;ctx.shadowColor='#36dfff';ctx.shadowBlur=15;ctx.fillStyle='#ff9a37';ctx.beginPath();ctx.moveTo(-7,12);ctx.lineTo(-2,29+Math.random()*5);ctx.lineTo(3,12);ctx.fill();ctx.fillStyle='#2789cb';ctx.beginPath();ctx.moveTo(0,-24);ctx.lineTo(19,17);ctx.lineTo(7,12);ctx.lineTo(0,17);ctx.lineTo(-7,12);ctx.lineTo(-19,17);ctx.closePath();ctx.fill();ctx.fillStyle='#d7f6ff';ctx.beginPath();ctx.moveTo(0,-22);ctx.lineTo(7,10);ctx.lineTo(0,7);ctx.lineTo(-7,10);ctx.closePath();ctx.fill();ctx.fillStyle='#102d51';ctx.beginPath();ctx.ellipse(0,-7,4,9,0,0,7);ctx.fill();if(shield){ctx.strokeStyle='#4cf5ff';ctx.lineWidth=3;ctx.shadowBlur=18;ctx.beginPath();ctx.arc(0,0,29,0,7);ctx.stroke();}ctx.restore();}
+function alien(e){ctx.save();ctx.translate(e.x,e.y);ctx.shadowColor=e.boss?(e.final?'#ff3030':'#ff3eae'):'#b95cff';ctx.shadowBlur=14;ctx.fillStyle=e.boss?(e.final?'#bd2637':'#a02e88'):e.tank?'#e4a63a':'#8e55d6';ctx.beginPath();ctx.moveTo(-18,-5);ctx.lineTo(-12,-16);ctx.lineTo(-4,-12);ctx.lineTo(0,-19);ctx.lineTo(5,-12);ctx.lineTo(13,-16);ctx.lineTo(18,-4);ctx.lineTo(13,10);ctx.lineTo(0,16);ctx.lineTo(-13,10);ctx.closePath();ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#11152f';ctx.fillRect(-10,-5,6,7);ctx.fillRect(4,-5,6,7);ctx.fillStyle='#fff';ctx.fillRect(-8,-4,2,3);ctx.fillRect(6,-4,2,3);if(e.boss){ctx.fillStyle='#35152d';ctx.fillRect(-30,-31,60,6);ctx.fillStyle=e.final?'#ff3434':'#ffdb63';ctx.fillRect(-30,-31,60*Math.max(0,e.hp/e.max),6);ctx.fillStyle='#fff';ctx.font='bold 9px Arial';ctx.textAlign='center';ctx.fillText(e.final?words[lang].finalBoss:words[lang].boss+' '+(level/5),0,-37);}ctx.restore();}
+function draw(){let bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#111e46');bg.addColorStop(1,'#050918');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);stars.forEach(s=>{ctx.fillStyle='#a5d9ff';ctx.globalAlpha=.25+s.z*.3;ctx.fillRect(s.x,s.y,s.z,s.z);ctx.globalAlpha=1;if(playing)s.y=(s.y+s.z*.75)%H;});ctx.fillStyle='#29355e';ctx.beginPath();ctx.arc(300,115,40,0,7);ctx.fill();ctx.fillStyle='#394977';ctx.beginPath();ctx.arc(287,102,11,0,7);ctx.fill();shots.forEach(b=>{ctx.shadowColor='#43f7ff';ctx.shadowBlur=12;ctx.fillStyle='#8cffff';ctx.fillRect(b.x-2,b.y-8,4,15);ctx.shadowBlur=0;});enemies.forEach(alien);if(boss)alien({...boss,boss:true});rocks.forEach(m=>{ctx.save();ctx.translate(m.x,m.y);ctx.rotate(m.rot);ctx.fillStyle='#9b8a9b';ctx.strokeStyle='#d8b8b7';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-m.r,-4);ctx.lineTo(-m.r*.4,-m.r);ctx.lineTo(m.r*.8,-m.r*.7);ctx.lineTo(m.r,m.r*.5);ctx.lineTo(0,m.r);ctx.lineTo(-m.r*.8,m.r*.5);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();});powers.forEach(p=>{ctx.shadowColor=p.type==='S'?'#35eaff':'#6dff88';ctx.shadowBlur=13;ctx.fillStyle=p.type==='S'?'#35c8e9':'#68df7b';ctx.beginPath();ctx.arc(p.x,p.y,11,0,7);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#10213b';ctx.font='bold 14px Arial';ctx.textAlign='center';ctx.fillText(p.type,p.x,p.y+5);});particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life/27);ctx.fillStyle=p.col;ctx.fillRect(p.x,p.y,3,3);ctx.globalAlpha=1;});ship();}
+function update(t){if(!playing){draw();return;}let dt=Math.min((t-last)/16.67,2);last=t;frame++;if(keys.l)player.x-=4.3*dt;if(keys.r)player.x+=4.3*dt;player.x=Math.max(20,Math.min(340,player.x));if(keys.f&&fireCD<=0){shots.push({x:player.x-8,y:player.y-15},{x:player.x+8,y:player.y-15});if(rapid)shots.push({x:player.x,y:player.y-25});fireCD=rapid?5:10;}fireCD-=dt;if(player.inv>0)player.inv-=dt;if(shield&&(shieldTime-=dt)<=0)shield=false;if(rapid&&(rapidTime-=dt)<=0)rapid=false;
+if(level%5!==0){spawnCD+=dt;let quota=6+Math.floor(level*.8);if(spawned<quota&&enemies.length<Math.min(5+Math.floor(level/12),quota)&&spawnCD>Math.max(14,55-level*.12)){makeEnemy();spawned++;spawnCD=0;}}
+rockCD+=dt;if(rockCD>Math.max(22,95-level*.2)){makeRock();rockCD=0;}shots.forEach(b=>b.y-=9*dt);shots=shots.filter(b=>b.y>-20);enemies.forEach(e=>{e.y+=e.speed*dt;e.x+=Math.sin(frame*.045+e.phase)*.85*dt;});rocks.forEach(m=>{m.y+=m.vy*dt;m.rot+=.025*dt;});
+for(let i=enemies.length-1;i>=0;i--){let e=enemies[i],j=shots.findIndex(b=>near(e,b,19));if(j>=0){shots.splice(j,1);e.hp--;if(e.hp<=0){burst(e.x,e.y,'#c27aff',15);score+=e.tank?30:10;if(Math.random()<.14)powers.push({x:e.x,y:e.y,type:Math.random()<.5?'S':'R'});enemies.splice(i,1);}}}
+if(boss){boss.x+=boss.dir*(boss.final?2.7:1.5+level*.006)*dt;if(boss.x>315||boss.x<45)boss.dir*=-1;boss.fire+=dt;if(boss.fire>(boss.final?32:Math.max(35,75-level*.12))){rocks.push({x:boss.x,y:boss.y+20,r:boss.final?15:12,vy:boss.final?4.7:3.2+level*.006,rot:0});if(boss.final)rocks.push({x:boss.x-28,y:boss.y+15,r:12,vy:4.2,rot:0},{x:boss.x+28,y:boss.y+15,r:12,vy:4.2,rot:0});boss.fire=0;}for(let i=shots.length-1;i>=0;i--){if(near(boss,shots[i],boss.final?43:36)){shots.splice(i,1);boss.hp--;if(boss.hp<=0){let final=boss.final;burst(boss.x,boss.y,final?'#ff4242':'#ff60c9',final?100:45);score+=final?10000:500+level*5;boss=null;if(final){hud();win();return;}nextLevel();break;}}}}
+rocks.forEach(m=>{if(near(player,m,m.r+13)){damage();m.y=600;}});enemies.forEach(e=>{if(near(player,e,23)){damage();e.y=600;}});if(boss&&near(player,boss,40))damage();
+powers.forEach((p,i)=>{p.y+=1.8*dt;if(near(player,p,23)){if(p.type==='S'){shield=true;shieldTime=480;}else{rapid=true;rapidTime=500;}burst(p.x,p.y,'#6dff9c',18);powers.splice(i,1);}});
+rocks=rocks.filter(m=>m.y<540);enemies=enemies.filter(e=>e.y<540);powers=powers.filter(p=>p.y<540);particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;});particles=particles.filter(p=>p.life>0);
+if(level%5!==0&&spawned>=(6+Math.floor(level*.8))&&enemies.length===0)nextLevel();hud();draw();if(playing)requestAnimationFrame(update);}
+function start(){init();playing=true;$('overlay').style.display='none';last=performance.now();requestAnimationFrame(update);}
+function bind(id,k){let b=$(id),off=()=>{keys[k]=false;b.style.filter='';};b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;b.style.filter='brightness(1.6)';try{b.setPointerCapture(e.pointerId)}catch(_){}});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,off));}
+bind('left','l');bind('right','r');bind('fire','f');$('italian').addEventListener('click',()=>setLanguage('it'));$('english').addEventListener('click',()=>setLanguage('en'));$('start').addEventListener('click',start);
+window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.l=true;if(e.key==='ArrowRight'||e.key==='d')keys.r=true;if(e.key===' '){keys.f=true;e.preventDefault();}});window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.l=false;if(e.key==='ArrowRight'||e.key==='d')keys.r=false;if(e.key===' ')keys.f=false;});
+init();draw();
+})();
 </script>
 </body>
 </html>
-  else if(wIdx===2){bg.addColorStop(0,'#1a2030');bg.addColorStop(1,'#05070d');}
-  else if(wIdx===3){bg.addColorStop(0,'#261538');bg.addColorStop(1,'#08040f');}
-  else if(wIdx===4){bg.addColorStop(0,'#3d0f0f');bg.addColorStop(1,'#0c0303');}
-  else{bg.addColorStop(0,'#111e46');bg.addColorStop(1,'#050918');}
-  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
-
-  stars.forEach(s=>{
-    ctx.fillStyle='#a5d9ff'; ctx.globalAlpha=0.2+s.z*0.3; ctx.fillRect(s.x,s.y,s.z,s.z); ctx.globalAlpha=1;
-    if(playing) s.y=(s.y+s.z*0.6)%H;
